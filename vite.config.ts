@@ -18,7 +18,7 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@sightread/lilypond-wasm', '@lily-on-eink/engine-wasm'] },
   worker: { format: 'es' },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         about: resolve(import.meta.dirname, 'about.html'),
