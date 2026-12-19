@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { create } from 'tar';
+import { createSync } from 'tar';
 
 const ENGINE_PACKAGE = '@sightread/lilypond-wasm';
 const APP_REPO = 'https://github.com/ranacrocando/lily-on-eink-app';
@@ -102,7 +102,7 @@ export function lockedIntegrity(lock, name, version) {
  * @param {string} cwd @param {string[]} files @param {string} out
  */
 export function writePortableTar(cwd, files, out) {
-  create({ ...TAR_OPTIONS, cwd, file: out, sync: true }, files);
+  createSync({ ...TAR_OPTIONS, cwd, file: out }, files);
 }
 
 /**
